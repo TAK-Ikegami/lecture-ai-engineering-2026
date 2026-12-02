@@ -4,23 +4,69 @@
 
 <!-- アカウント ID・メールアドレス・トークン・パスワード・画面の URL は書かないでください。`aws sts get-caller-identity` の `Arn` にはメールアドレスが含まれるので貼りません。plan は、problem.md の STEP 3 の手順 5 のコマンド（`terraform show -no-color day7.tfplan | sed ...`）の結果から貼ります。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 3 の plan の最後の行：
+- STEP 3 の plan の最後の行：Plan: 36 to add, 0 to change, 0 to destroy.
 - STEP 3 の plan のうち、`aws_lambda_function.chat` のブロック（`# aws_lambda_function.chat will be created` の行から、対応する `}` まで）：
 
 ```text
+# aws_lambda_function.chat will be created
+  + resource "aws_lambda_function" "chat" {
+      + architectures                  = (known after apply)
+      + arn                            = (known after apply)
+      + code_sha256                    = (known after apply)
+      + filename                       = "./.build/chat_lambda.zip"
+      + function_name                  = "simplechat-chat"
+      + handler                        = "index.lambda_handler"
+      + id                             = (known after apply)
+      + invoke_arn                     = (known after apply)
+      + last_modified                  = (known after apply)
+      + memory_size                    = 128
+      + package_type                   = "Zip"
+      + publish                        = false
+      + qualified_arn                  = (known after apply)
+      + qualified_invoke_arn           = (known after apply)
+      + region                         = "us-east-1"
+      + reserved_concurrent_executions = -1
+      + response_streaming_invoke_arn  = (known after apply)
+      + role                           = (known after apply)
+      + runtime                        = "python3.14"
+      + signing_job_arn                = (known after apply)
+      + signing_profile_version_arn    = (known after apply)
+      + skip_destroy                   = false
+      + source_code_hash               = "97za2F2JQ5p2DkQFhVZZKgsRebHPG5rElraaqnXIPoM="
+      + source_code_size               = (known after apply)
+      + tags_all                       = {
+          + "Environment" = "Dev"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "simplechat"
+        }
+      + timeout                        = 30
+      + version                        = (known after apply)
 
+      + environment {
+          + variables = {
+              + "MODEL_ID"                = "us.amazon.nova-lite-v1:0"
+              + "SHARED_BEDROCK_ROLE_ARN" = "arn:aws:iam::<ACCOUNT_ID>:role/simplechat-shared-bedrock"
+            }
+        }
+
+      + ephemeral_storage (known after apply)
+
+      + logging_config (known after apply)
+
+      + tracing_config (known after apply)
+    }
 ```
 
-- STEP 4 の apply の最後の行：
-- STEP 4 の `cloudfront_distribution_id`：
-- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：
+- STEP 4 の apply の最後の行：Apply complete! Resources: 36 added, 0 changed, 0 destroyed.
+- STEP 4 の `cloudfront_distribution_id`：cloudfront_distribution_id = "E3AT1UJ566QO48"
+- STEP 5 のログイン前の API の結果（`curl` の 1 行目）：HTTP/2 401 
 - STEP 5 の Lambda のログ（STEP 5 の手順 7 のコマンドで表示された行）：
 
-```text
+2026-12-02T16:15:26.255000+00:00 2026/12/02/[$LATEST]fb2e8f5b6fd841c0b45c56f99dff74b2 Using model: us.amazon.nova-lite-v1:0
+2026-12-02T16:15:30.988000+00:00 2026/12/02/[$LATEST]fb2e8f5b6fd841c0b45c56f99dff74b2 Bedrock response: {"output": {"message": {"content": [{"text": "リーマン予測（Riemann Hypothesis）は、数学における最も重要な未解決問題の1つで、素数の分布に関する重要な予測です。リーマン予測は、ゼータ関数（ζ関数）の零点に関連しており、その正確な解法は数論や複素解析学の深い理解に大きく貢献すると考えられています。\n\nリーマン予測を簡単に説明すると、次のようになります：\n\n1. **ゼータ関数と零点**: リーマンゼータ関数は、複素数sに対して以下のように定義されます：\n   \\[\n   \\zeta(s) = \\sum_{n=1}^{\\infty} \\frac{1}{n^s}\n   \\]\n   この関数は、複素数平面上で定義され、sの実部が1より大きい場合は収束します。ゼータ関数の零点とは、この関数が0になる複素数sの値のことです。\n\n2. **主要な零点**: リーマン予測は、ゼータ関数の非自明な零点（つまり、sが実数でない零点）に関するものです。これらの零点は、sの実部が1/2の線上にあります。リーマン予測は、これらの零点のすべてがsの実部が1/2であると予測しています。\n\n3. **正確な予測**: 正確なリーマン予測は以下の通りです：\n   * すべての非自明な零点sは、sの実部が1/2である必要があります。\n\nリーマン予測は、1859年にベルンハルト・リーマンによって初めて提唱されました。この予測は、素数の分布の理解に大きな影響を与えるとされ、多くの数学者がその解法に取り組んできましたが、まだ解決されていません。\n\nリーマン予測を解くための一般的なアプローチには、以下のようなものがあります：\n\n- **解析的数論のテクニックの応用**: リーマンゼータ関数の性質やその零点を研究するための様々な解析的テクニックを用いることです。\n- **関数解析学**: ゼータ関数や関連する関数の解"}], "role": "assistant"}}, "stopReason": "max_tokens", "usage": {"inputTokens": 9, "outputTokens": 512, "totalTokens": 521, "cacheReadInputTokenCount": 0, "cacheWriteInputTokenCount": 0}}
+2026-12-02T16:15:30.997000+00:00 2026/12/02/[$LATEST]fb2e8f5b6fd841c0b45c56f99dff74b2 REPORT RequestId: b169a091-ae53-4ac9-b4c5-d54b71a4491c       Duration: 6603.89 ms    Billed Duration: 6969 ms        Memory Size: 128 MB     Max Memory Used: 90 MB     Init Duration: 364.84 ms
 
-```
-
-- 気づき・疑問：
+- 気づき・疑問：GUIで
 
 ## 宿題
 
